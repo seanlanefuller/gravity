@@ -1,0 +1,24 @@
+X:1
+T:Generated Song
+M:4/4
+L:1/4
+Q:140
+K:G
+[V:        bass]
+bassPattern bassPattern 
+[V:        drums]
+drumPattern drumPattern 
+[V:        melody]
+motif # shifts half motif chordC chordC chordF 
+[V:    bass]
+bassPattern F2 1/2 bassPattern 
+[V:    drums]
+kick 1/4 kick drumPattern drumPattern 
+[V:    melody]
+chordC chordF motif chordF 
+[V:bass]
+
+[V:drums]
+
+[V:melody]
+

@@ -1,0 +1,71 @@
+# Crazy Full Demonstration Song
+
+key C
+tempo 100
+
+stack melody
+stack bass
+stack drums
+
+# Define motifs and chords
+let motif = [C4 1/4 D4 1/4 E4 1/4 G4 1/4]
+let bassPattern = [C2 1/2 G2 1/2]
+let chordC = [C4 E4 G4]
+let chordF = [F4 A4 C5]
+let drumPattern = [kick 1/4 snare 1/4 hihat 1/8 kick 1/4 snare 1/4]
+
+let measureNum = 1
+
+# Build 4-measure intro with loops
+for i in 1..4
+    measure measureNum
+        melody: motif up i  # each loop shifts motif up i half steps
+        bass: bassPattern
+        drums: drumPattern
+    endmeasure
+    measureNum = measureNum + 1
+endfor
+
+# Chord overlays with stacked notes
+measure measureNum
+    melody: chordC upOctave
+    melody: chordF
+    bass: bassPattern
+    drums: kick 1/4 kick 1/4 snare 1/4 kick 1/4
+endmeasure
+measureNum = measureNum + 1
+
+# Conditional motif repetition
+measure measureNum
+    if bass.last_note == C2
+        melody: motif down 2
+        melody: chordC
+    endif
+    bass: F2 1/2 C2 1/2
+    drums: drumPattern
+endmeasure
+measureNum = measureNum + 1
+
+# Tempo and key change mid-song
+tempo 140
+key G
+
+# Stacked motif with pitch arithmetic
+measure measureNum
+    melody: motif upOctave multiply 1.5
+    melody: chordF downOctave
+    bass: bassPattern up 2
+    drums: drumPattern
+endmeasure
+measureNum = measureNum + 1
+
+# Outro loop with inversion and conditional stacking
+for i in 1..2
+    measure measureNum
+        melody: chordC up i
+        melody: chordF down i
+        bass: bassPattern
+        drums: drumPattern
+    endmeasure
+    measureNum = measureNum + 1
+endfor
